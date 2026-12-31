@@ -48,6 +48,9 @@ PayPal, Stripe, Paymob, Fawry, HyperPay, Thawani, Tap, Opay, PayTabs, Binance, C
 - [OneLat](https://one.lat/)
 - [Changelly](https://changelly.com/)
 - [YallaPay](https://yallapay.io/)
+- [Payzink](https://docs.payzink.com/) (Hosted + Direct API)
+- [Fawaterak](https://fawaterak-api.readme.io/) (Hosted invoice link + Fawry / mobile wallet / Aman via invoiceInitPay)
+- [N-Genius](https://docs.ngenius-payments.com/reference/create-an-order-paypage) (Network International hosted checkout)
 
 
 ## Installation

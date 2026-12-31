@@ -266,7 +266,85 @@ return [
     'VOLET_SCI_URL'=>env('VOLET_SCI_URL','https://account.volet.com/sci/'),
     'VOLET_CURRENCY'=>env('VOLET_CURRENCY','USD'),
 
-        
-    
+    #PAYZINK
+    /*
+    * Documentation: https://docs.payzink.com/
+    * Sandbox Merchant API: https://merchant-dev.payzink.com
+    * Production Merchant API: https://merchant.payzink.com
+    * PayzinkPayment: Hosted Payment Page (redirect checkout)
+    * PayzinkDirectPayment: Direct API (server-side card, POST /api/v1/payment/card)
+    */
+    'PAYZINK_PUBLISHABLE_KEY'=>env('PAYZINK_PUBLISHABLE_KEY'),
+    'PAYZINK_SECRET_KEY'=>env('PAYZINK_SECRET_KEY'),
+    'PAYZINK_BASE_URL'=>env('PAYZINK_BASE_URL','https://merchant-dev.payzink.com'),
+    'PAYZINK_CURRENCY'=>env('PAYZINK_CURRENCY','USD'),
+    'PAYZINK_ACTION'=>env('PAYZINK_ACTION','PURCHASE'), // PURCHASE or AUTH
+    'PAYZINK_WEBHOOK_URL'=>env('PAYZINK_WEBHOOK_URL'),
+    'PAYZINK_MUST_3D_SECURE'=>env('PAYZINK_MUST_3D_SECURE', false), // Direct API only
+
+    #KORAPAY
+    /*
+    * Documentation: https://developers.korapay.com/docs/checkout-redirect
+    * Production API: https://api.korapay.com
+    * KoraPayPayment: Hosted Checkout Redirect (Visa/Mastercard)
+    */
+    'KORAPAY_PUBLIC_KEY'=>env('KORAPAY_PUBLIC_KEY'),
+    'KORAPAY_SECRET_KEY'=>env('KORAPAY_SECRET_KEY'),
+    'KORAPAY_ENCRYPTION_KEY'=>env('KORAPAY_ENCRYPTION_KEY'),
+    'KORAPAY_BASE_URL'=>env('KORAPAY_BASE_URL','https://api.korapay.com'),
+    'KORAPAY_CURRENCY'=>env('KORAPAY_CURRENCY','USD'),
+    'KORAPAY_WEBHOOK_URL'=>env('KORAPAY_WEBHOOK_URL'),
+
+    #TOTALPAY (TotalPay hosted checkout — separate from N-Genius)
+    /*
+    * Documentation: https://docs.totalpay.global/checkout_integration
+    * Checkout host: https://checkout.totalpay.global
+    * Register notification_url in TotalPay dashboard (Configuration → Merchants).
+    * Example: https://accept.nafezly.com/payments/verify/totalpay
+    */
+    'TOTALPAY_MERCHANT_KEY'=>env('TOTALPAY_MERCHANT_KEY'),
+    'TOTALPAY_PASSWORD'=>env('TOTALPAY_PASSWORD'),
+    'TOTALPAY_CHECKOUT_URL'=>env('TOTALPAY_CHECKOUT_URL','https://checkout.totalpay.global'),
+    'TOTALPAY_CURRENCY'=>env('TOTALPAY_CURRENCY','AED'),
+    'TOTALPAY_OPERATION'=>env('TOTALPAY_OPERATION','purchase'),
+    'TOTALPAY_WEBHOOK_URL'=>env('TOTALPAY_WEBHOOK_URL'),
+
+    #FAWATERAK
+    /*
+    * Documentation: https://fawaterak-api.readme.io/
+    * Portal docs: https://app.fawaterk.com/documentation
+    * Staging API: https://staging.fawaterk.com
+    * Production API: https://app.fawaterk.com
+    * Classes:
+    *   FawaterakPayment       — hosted (createInvoiceLink) or generic invoiceInitPay
+    *   FawaterakFawryPayment  — method 3 (Fawry)
+    *   FawaterakWalletPayment — method 4 (mobile wallets: Vodafone/Orange/Etisalat/banks)
+    *   FawaterakAmanPayment   — method 12 (Aman)
+    * Webhook hash accepts FAWATERAK_API_KEY or FAWATERAK_VENDOR_KEY (HMAC SHA256)
+    * For JSON webhooks, use a URL containing "_json" (ex: /payments/verify/fawaterak_json)
+    */
+    'FAWATERAK_API_KEY'=>env('FAWATERAK_API_KEY'),
+    'FAWATERAK_VENDOR_KEY'=>env('FAWATERAK_VENDOR_KEY'),
+    'FAWATERAK_BASE_URL'=>env('FAWATERAK_BASE_URL','https://staging.fawaterk.com'),
+    'FAWATERAK_CURRENCY'=>env('FAWATERAK_CURRENCY','EGP'),
+    'FAWATERAK_WEBHOOK_URL'=>env('FAWATERAK_WEBHOOK_URL'),
+    'FAWATERAK_PAYMENT_METHOD_ID'=>env('FAWATERAK_PAYMENT_METHOD_ID', 3), // Fawry
+    'FAWATERAK_WALLET_PAYMENT_METHOD_ID'=>env('FAWATERAK_WALLET_PAYMENT_METHOD_ID', 4), // Meeza / mobile wallets
+    'FAWATERAK_AMAN_PAYMENT_METHOD_ID'=>env('FAWATERAK_AMAN_PAYMENT_METHOD_ID', 12), // Aman
+
+    # N-GENIUS (Network International hosted checkout)
+    'NGENIUS_API_KEY'=>env('NGENIUS_API_KEY'),
+    'NGENIUS_HOSTED_SESSION_API_KEY'=>env('NGENIUS_HOSTED_SESSION_API_KEY'),
+    'NGENIUS_OUTLET_ID'=>env('NGENIUS_OUTLET_ID'),
+    'NGENIUS_REALM'=>env('NGENIUS_REALM', 'NetworkInternational'),
+    'NGENIUS_GATEWAY_URL'=>env('NGENIUS_GATEWAY_URL', 'https://api-gateway.ngenius-payments.com'),
+    'NGENIUS_PAYPAGE_URL'=>env('NGENIUS_PAYPAGE_URL', 'https://paypage.ngenius-payments.com'),
+    'NGENIUS_CURRENCY'=>env('NGENIUS_CURRENCY', 'AED'),
+    'NGENIUS_OPERATION'=>env('NGENIUS_OPERATION', 'purchase'),
+    'NGENIUS_DIRECT_MUST_3DS'=>env('NGENIUS_DIRECT_MUST_3DS', true),
+    'NGENIUS_PAYPAGE_SLIM'=>env('NGENIUS_PAYPAGE_SLIM', false),
+    'NGENIUS_PAYPAGE_LANGUAGE'=>env('NGENIUS_PAYPAGE_LANGUAGE'),
+    'NGENIUS_MASK_PAYMENT_INFO'=>env('NGENIUS_MASK_PAYMENT_INFO', true),
+    'NGENIUS_PAYMENT_ATTEMPTS'=>env('NGENIUS_PAYMENT_ATTEMPTS', '3'),
 
 ];
